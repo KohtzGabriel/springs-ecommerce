@@ -154,7 +154,8 @@ public class AuthResource {
             String caminho = uri.getPath();
             String area = admin ? "/admin" : "/loja";
             if (!uri.isAbsolute() && uri.getRawAuthority() == null && caminho != null
-                    && (caminho.equals(area) || caminho.startsWith(area + "/"))
+                    && (caminho.equals(area) || caminho.startsWith(area + "/")
+                        || (!admin && (caminho.equals("/meus-pedidos") || caminho.startsWith("/meus-pedidos/"))))
                     && !caminho.equals(telaLogin(admin))
                     && caminho.equals(URI.create(caminho).normalize().getPath())
                     && caminho.chars().noneMatch(Character::isISOControl)) {

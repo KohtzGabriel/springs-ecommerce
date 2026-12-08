@@ -65,3 +65,8 @@ cd ..\frontend
 npm test -- --watch=false
 npm run build
 ```
+
+
+## Reservas e pedidos
+
+O cliente reserva um veículo no catálogo e acompanha o pedido em Meus pedidos. A reserva expira após três dias. A rotina verifica vencimentos a cada minuto e recupera reservas vencidas depois de uma reinicialização. Aplique a migração V4 antes de iniciar a aplicação em bancos existentes.

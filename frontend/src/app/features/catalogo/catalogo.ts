@@ -2,9 +2,10 @@ import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { CatalogoApiService, VeiculoCatalogo } from './catalogo-api.service';
+import { PedidosApiService } from '../pedidos/pedidos-api.service';
 
 @Component({
   selector: 'app-catalogo',
@@ -18,10 +19,14 @@ export class CatalogoPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly pedidosApi = inject(PedidosApiService);
+  private readonly router = inject(Router);
 
   readonly veiculos = signal<VeiculoCatalogo[]>([]);
   readonly carregando = signal(true);
   readonly falha = signal(false);
+  readonly erroReserva = signal('');
+  readonly reservando = signal(false);
   readonly filtros = this.fb.group({ modelo: [''], anoModelo: [''], marcaId: [''] });
   readonly logado = computed(() => this.auth.hasRole('CLIENTE'));
   readonly marcas = computed(() => [...new Map(this.veiculos().map((v) => [v.marcaId, v.marca])).entries()]
@@ -37,6 +42,19 @@ export class CatalogoPage implements OnInit {
   }
 
   limparFiltros(): void { this.filtros.reset({ modelo: '', anoModelo: '', marcaId: '' }); this.consultar(); }
+
+  reservar(id: number): void {
+    if (!this.logado()) {
+      void this.router.navigate(['/cliente/login'], { queryParams: { returnTo: '/loja' } });
+      return;
+    }
+    this.erroReserva.set('');
+    this.reservando.set(true);
+    this.pedidosApi.reservar(id).subscribe({
+      next: (pedido) => { this.reservando.set(false); void this.router.navigate(['/meus-pedidos', pedido.id]); },
+      error: () => { this.reservando.set(false); this.erroReserva.set('Não foi possível reservar o veículo. Ele pode ter sido reservado por outro cliente.'); this.consultar(); },
+    });
+  }
 
   imagem(id: number): string {
     const photos = ['/assets/vehicles/coupe-illustrative.png', '/assets/vehicles/suv-illustrative.png', '/assets/vehicles/sedan-illustrative.png'];

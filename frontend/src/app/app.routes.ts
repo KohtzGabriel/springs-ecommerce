@@ -37,5 +37,17 @@ export const routes: Routes = [
     path: 'loja',
     loadComponent: () => import('./features/catalogo/catalogo').then((component) => component.CatalogoPage),
   },
+  {
+    path: 'meus-pedidos',
+    canActivate: [roleGuard],
+    data: { role: 'CLIENTE' },
+    loadComponent: () => import('./features/pedidos/pedidos').then((component) => component.PedidosPage),
+  },
+  {
+    path: 'meus-pedidos/:id',
+    canActivate: [roleGuard],
+    data: { role: 'CLIENTE' },
+    loadComponent: () => import('./features/pedidos/pedidos').then((component) => component.PedidosPage),
+  },
   { path: '**', redirectTo: 'loja' },
 ];

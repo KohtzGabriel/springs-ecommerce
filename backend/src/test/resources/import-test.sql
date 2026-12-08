@@ -1,0 +1,1 @@
+-- Fixtures are created by the test cases; no legacy-domain seed data.

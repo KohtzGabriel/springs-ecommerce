@@ -1,0 +1,35 @@
+<main class="login-shell">
+  <div class="visual-panel">
+    <img ngSrc="/assets/vehicles/suv-illustrative.png" alt="" fill priority>
+    <a class="brand" routerLink="/loja" aria-label="Springs, voltar à loja">
+      Springs
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <section class="form-panel" aria-labelledby="login-title">
+    <p class="eyebrow">{{ isAdmin ? 'Gestão da loja' : 'Área do cliente' }}</p>
+    <h1 id="login-title">{{ isAdmin ? 'Acesso da equipe' : 'Acesse sua conta de cliente' }}</h1>
+    <p class="intro">{{ isAdmin
+      ? 'Entre para gerenciar os veículos e a operação da loja.'
+      : 'Entre para acessar sua conta na loja.' }}</p>
+
+    @if (erro()) {
+      <p class="error-message" role="alert">{{ erro() }}</p>
+    }
+
+    @if (corrigirCadastro()) {
+      <a class="primary-link" href="/auth/corrigir-cadastro">Corrigir cadastro</a>
+    } @else {
+      <a class="primary-link" [href]="loginUrl()">Entrar</a>
+    }
+    <nav class="related-links" aria-label="Outras opções de acesso">
+      @if (isAdmin) {
+        <a routerLink="/cliente/login">Acesso do cliente</a>
+      } @else {
+        <a href="/auth/cadastro">Criar conta</a>
+      }
+      <a routerLink="/loja">Voltar à loja</a>
+    </nav>
+  </section>
+</main>

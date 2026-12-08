@@ -1,0 +1,145 @@
+:host {
+  display: block;
+  --springs-red: #aa1830;
+  --ink: #20211f;
+}
+
+.login-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1.1fr) minmax(330px, .9fr);
+  background: #fff;
+}
+
+.visual-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #191f1c;
+}
+
+.visual-panel img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 57% center;
+}
+
+.visual-panel::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(145deg, #181312da, transparent 44%, #36231a47);
+  content: '';
+}
+
+.brand {
+  position: absolute;
+  top: clamp(24px, 5vw, 62px);
+  left: clamp(24px, 5vw, 72px);
+  display: inline-flex;
+  flex-direction: column;
+  gap: .45rem;
+  color: #fff;
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  font-weight: 750;
+  letter-spacing: .18em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand span {
+  width: 42px;
+  height: 4px;
+  background: linear-gradient(90deg, #cb283d 33%, #fff 33% 66%, #307956 66%);
+}
+
+.form-panel {
+  width: min(100%, 34rem);
+  align-self: center;
+  justify-self: center;
+  padding: clamp(32px, 6vw, 80px);
+  color: var(--ink);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--springs-red);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font: 500 clamp(2rem, 3.5vw, 2.75rem)/1.08 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.intro {
+  margin: 16px 0 24px;
+  color: #545d58;
+  line-height: 1.5;
+}
+
+.primary-link {
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  color: #fff;
+  background: var(--springs-red);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: #841226;
+}
+
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+
+.related-links a {
+  color: var(--springs-red);
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+a:focus-visible {
+  outline: 3px solid #28684a;
+  outline-offset: 4px;
+}
+
+.brand:focus-visible {
+  outline-color: #fff;
+}
+
+.error-message {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--springs-red);
+  color: #81202c;
+  background: #fff1f1;
+  line-height: 1.4;
+}
+
+@media (max-width: 650px) {
+  .login-shell {
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .visual-panel {
+    min-height: clamp(120px, 28vw, 180px);
+  }
+
+  .form-panel {
+    padding: 34px 24px;
+  }
+}

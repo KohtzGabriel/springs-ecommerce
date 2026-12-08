@@ -1,0 +1,108 @@
+#keycloak-bg {
+  --springs-red: #c81935;
+  --springs-red-hover: #a8112b;
+  --springs-green: #146645;
+  --springs-ink: #1c1e22;
+  --keycloak-card-top-color: var(--springs-red);
+  color: var(--springs-ink);
+  background: linear-gradient(114deg, #f4f1ed 0 18%, #c81935 18% 32%, #ebe8e4 32% 100%) fixed;
+}
+
+#keycloak-bg .pf-v5-c-login {
+  min-height: 100vh;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  background: none;
+}
+
+#keycloak-bg .pf-v5-c-login__container {
+  width: min(100%, 33rem);
+  max-width: none;
+  grid-template-areas: "header" "main";
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1rem;
+}
+
+#keycloak-bg[data-page-id="login-register"] .pf-v5-c-login__container {
+  width: min(100%, 45rem);
+}
+
+#kc-header {
+  margin: 0;
+  text-align: start;
+}
+
+#kc-header-wrapper.pf-v5-c-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .55rem 1rem .55rem .6rem;
+  color: var(--springs-ink) !important;
+  background: #fff;
+  font: 800 1rem/1 system-ui, sans-serif;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+
+#kc-header-wrapper.pf-v5-c-brand::before {
+  content: "S" / "";
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: .2rem;
+  color: #fff;
+  background: var(--springs-red);
+  font: italic 900 1.4rem/1 system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+#keycloak-bg .pf-v5-c-login__main {
+  border-top: .25rem solid var(--springs-red);
+  box-shadow: 0 .9rem 2.5rem #21171920;
+}
+
+#keycloak-bg .pf-v5-c-login__main-header {
+  color: var(--springs-ink);
+}
+
+#kc-page-title {
+  font-family: system-ui, sans-serif;
+  font-weight: 730;
+  letter-spacing: -.035em;
+}
+
+#keycloak-bg .pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--springs-red);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--springs-red-hover);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--springs-red-hover);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--springs-red-hover);
+}
+
+#keycloak-bg a {
+  color: var(--springs-green);
+}
+
+#keycloak-bg :is(a, button, input, select):focus-visible {
+  outline: .18rem solid var(--springs-red);
+  outline-offset: .18rem;
+}
+
+@media (min-width: 42rem) {
+  #kc-register-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
+  #kc-register-form > :is(.subtitle, .pf-v5-c-login__main-footer-band),
+  #kc-register-form > .pf-v5-c-form__group:has(> [id^="header-"]),
+  #kc-register-form > .pf-v5-c-form__group:has(input:is(#email, #logradouro)) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 42rem) {
+  #keycloak-bg {
+    background: linear-gradient(160deg, #f4f1ed 0 14%, #c81935 14% 29%, #ebe8e4 29% 100%) fixed;
+  }
+}
